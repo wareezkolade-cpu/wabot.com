@@ -1,0 +1,147 @@
+{
+  "name": "Wabot",
+  "slug": "wabot",
+  "tagline": "Chat Private. Chat Live.",
+  "version": "1.0.0",
+  "description": "Wabot is a real-time texting app. No phone number. Login with name + Private Code to start live one-on-one and group chats.",
+  "author": "Wareez / Wabot",
+  "license": "MIT",
+  "homepage": "https://github.com/wareezkolade-cpu/wabot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wareezkolade-cpu/wabot.git"
+  },
+  "main": "index.html",
+  "files": [
+    "index.html",
+    "wabot-icon.png",
+    "README.md",
+    "wabot.json"
+  ],
+  "icon": "wabot-icon.png",
+  "theme": {
+    "default": "purple",
+    "options": [
+      "purple",
+      "dark",
+      "light",
+      "green",
+      "blue",
+      "pink"
+    ]
+  },
+  "wallpapers": [
+    "Purple Gradient",
+    "Dark Dots",
+    "Light",
+    "Green Leaves",
+    "Blue Waves",
+    "Pink"
+  ],
+  "features": {
+    "login": [
+      "email_password",
+      "anonymous_with_name"
+    ],
+    "no_phone_number": true,
+    "no_video": true,
+    "no_camera": true,
+    "private_code": {
+      "enabled": true,
+      "length": 6,
+      "type": "number",
+      "label": "Private Code",
+      "note": "Not a phone number. Use it to start a new chat.",
+      "start_flow": "New Chat -> Enter Private Code -> Start Chat"
+    },
+    "live_one_on_one": {
+      "enabled": true,
+      "realtime": true,
+      "typing_indicator": true,
+      "online_status": true,
+      "message_status": [
+        "sent",
+        "delivered",
+        "seen"
+      ]
+    },
+    "group_chat_live": {
+      "enabled": true,
+      "default_room": "Wabot Group",
+      "create_group": true
+    },
+    "bot_chat": {
+      "enabled": true,
+      "auto_reply": true,
+      "quick_replies": [
+        "Hi",
+        "Price list",
+        "How it works",
+        "Talk to human"
+      ]
+    },
+    "settings": [
+      "profile_name",
+      "private_code",
+      "theme",
+      "wallpaper",
+      "notifications",
+      "auto_reply"
+    ]
+  },
+  "navigation": {
+    "intro": "Intro Screen with Wabot icon -> Get Started",
+    "after_login": "New Chat",
+    "default_tab": "New Chat",
+    "tabs": [
+      "New Chat",
+      "Chats",
+      "Group Chat Live",
+      "Contacts",
+      "Settings"
+    ],
+    "auto_open_group": false,
+    "auto_open_live": false
+  },
+  "firebase": {
+    "auth_methods": [
+      "email_password",
+      "anonymous"
+    ],
+    "database": "realtime_database",
+    "config_example": {
+      "apiKey": "YOUR_API_KEY",
+      "authDomain": "YOUR_PROJECT.firebaseapp.com",
+      "databaseURL": "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      "projectId": "YOUR_PROJECT",
+      "storageBucket": "YOUR_PROJECT.firebasestorage.app",
+      "messagingSenderId": "YOUR_SENDER_ID",
+      "appId": "YOUR_APP_ID"
+    },
+    "paths": {
+      "users": "users/{uid}",
+      "private_codes": "wabot_private_numbers/{code}",
+      "private_chats": "live_private_chats/{roomId}/messages",
+      "live_chats": "live_chats/global/messages",
+      "live_groups": "live_groups/{groupId}/messages",
+      "presence": "live_presence/{uid}",
+      "typing": "live_typing/{uid}"
+    },
+    "setup": [
+      "Enable Email/Password in Firebase Auth",
+      "Enable Anonymous in Firebase Auth",
+      "Create Realtime Database",
+      "Paste firebaseConfig into index.html"
+    ]
+  },
+  "github_pages": {
+    "branch": "main",
+    "folder": "/ (root)",
+    "url_example": "https://wareezkolade-cpu.github.io/wabot/"
+  },
+  "roadmap": [
+    "voice_notes",
+    "image_messages",
+    "group_admin_controls"
+  ]
+}
